@@ -5,6 +5,6 @@ export default {
   out: "./src/db/migrations",
   dialect: "sqlite",
   dbCredentials: {
-    url: "./bora.db",
+    url: process.env.DATABASE_URL ?? "./bora.db",
   },
 } satisfies Config;

@@ -244,6 +244,13 @@ export async function runBillingCycle(options: RunBillingOptions = {}) {
   }
 
   const invoiceNumber = existing?.invoiceNumber ?? config.nextInvoiceNumber;
+  if (options.dryRun) {
+    const mode = existing ? "retry existing" : "create new";
+    console.log(
+      `[dry-run] Would ${mode} invoice #${invoiceNumber} for ${todayStr}.`,
+    );
+    return;
+  }
 
   let fromSnapshot = existing?.fromCompanySnapshotId
     ? await db
@@ -285,13 +292,6 @@ export async function runBillingCycle(options: RunBillingOptions = {}) {
   const createdNewInvoice = !existing;
 
   try {
-    if (options.dryRun) {
-      console.log(
-        `[dry-run] Would send invoice #${invoiceNumber} for ${todayStr}.`,
-      );
-      return;
-    }
-
     await db.transaction(async (tx) => {
       if (createdNewInvoice) {
         await tx.insert(invoice).values({
@@ -324,7 +324,7 @@ export async function runBillingCycle(options: RunBillingOptions = {}) {
       }
     });
 
-    await sendInvoiceEmail(pdfPath, invoiceNumber);
+    await sendInvoiceEmail(pdfPath, invoiceNumber, todayStr);
 
     await db.transaction(async (tx) => {
       await tx

@@ -15,6 +15,13 @@ bun run db:generate
 bun run db:migrate
 ```
 
+Use a custom DB file when needed:
+
+```bash
+DATABASE_URL=./bora.db bun run db:migrate
+DATABASE_URL=./bora.db bun run billing:run
+```
+
 Initialize billing config (`--next-invoice-number` defaults to `9`):
 
 ```bash
