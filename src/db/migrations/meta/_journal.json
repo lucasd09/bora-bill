@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1771601188967,
+      "tag": "0000_even_tiger_shark",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1771601737882,
+      "tag": "0001_skinny_tana_nile",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1771602173138,
+      "tag": "0002_company_snapshot_refactor",
+      "breakpoints": true
+    }
+  ]
+}
